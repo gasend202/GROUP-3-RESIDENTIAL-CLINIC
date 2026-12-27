@@ -1,7 +1,8 @@
 Options -Indexes
-# Force HTTPS on the live host, but not on your own computer
+# Force HTTPS on live host, but not localhost, and respect Render proxy
 <IfModule mod_rewrite.c>
 RewriteEngine On
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
 RewriteCond %{HTTPS} off
 RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1) [NC]
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]

@@ -34,6 +34,30 @@ Folders: frontend (HTML views, CSS, JS), backend (page logic), server (config, h
 - `docs/PRESENTATION.pptx` and `docs/PRESENTATION.md` — slide deck, timed demo plan
   and question preparation.
 
+## Run with Docker
+
+Docker builds an Apache/PHP application container; MySQL must be available separately.
+Create the `group3_clinic` database and import `server/sql/schema.sql`, followed by
+`server/sql/seed.sql`. Then build and run the app:
+
+```sh
+docker build -t group3clinic .
+docker run --rm --name group3clinic -p 8080:80 \
+  -e DB_HOST=host.docker.internal \
+  -e DB_NAME=group3_clinic \
+  -e DB_USER=your_database_user \
+  -e DB_PASS=your_database_password \
+  -v clinic_profiles:/var/www/html/frontend/images/profiles \
+  -v clinic_team:/var/www/html/frontend/images/team \
+  group3clinic
+```
+
+Set `DB_HOST` to the reachable database hostname (for example, the MySQL service
+name on a shared Docker network). `host.docker.internal` is for a database running
+on the Docker host. Open `http://localhost:8080/`. Keep database credentials out of
+source control, and change or remove the development seed accounts before exposing
+the app publicly.
+
 ## Put it online (InfinityFree)
 1. Create an account, a subdomain and a MySQL database.
 2. In phpMyAdmin import server/sql/schema.sql, then seed.sql.
