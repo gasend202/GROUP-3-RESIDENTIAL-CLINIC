@@ -13,14 +13,14 @@
 <header class="nav glass"><a class="brand" href="index.php">Group 3 Residential Clinic</a>
 <nav>
     <a href="about.php">About Us</a>
-<?php $u=$_SESSION['user']??null; if(!$u): ?>
+<?php $navUser=$_SESSION['user']??null; if(!$navUser): ?>
     <a href="login.php">Log in</a>
     <a class="btn" href="register.php">Register</a>
 <?php else: ?><a href="dashboard.php">Overview</a>
-<?php if($u['role']==='admin'): ?>
+<?php if($navUser['role']==='admin'): ?>
     <a href="doctors/list.php">Doctors</a>
     <a href="appointments/list.php">All appointments</a>
-<?php elseif($u['role']==='patient'): ?>
+<?php elseif($navUser['role']==='patient'): ?>
     <a href="appointments/create.php">Book appointment</a>
     <a href="appointments/list.php">My appointments</a>
 <?php else: ?>
