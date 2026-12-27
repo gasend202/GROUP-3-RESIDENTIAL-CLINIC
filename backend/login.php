@@ -1,5 +1,5 @@
 <?php require '../server/includes/app.php';
-$error='';
+$error=isset($_GET['expired'])?'Your session expired. Please log in again.':'';
 if (is_post()) {
  $email=substr(strtolower(post('email')),0,150); $pw=post('password'); $k=[$email,$_SERVER['REMOTE_ADDR']];
  $fails=q('SELECT COUNT(*) FROM login_attempts WHERE email=? AND ip=? AND created_at>NOW()-INTERVAL 15 MINUTE',$k)->fetchColumn();

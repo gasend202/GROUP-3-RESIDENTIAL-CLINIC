@@ -2,7 +2,8 @@
 ini_set('display_errors','0'); ini_set('log_errors','1');
 session_set_cookie_params(['httponly'=>true,'secure'=>!empty($_SERVER['HTTPS']),'samesite'=>'Lax']);
 session_start();
-if (isset($_SESSION['seen']) && time()-$_SESSION['seen']>1800) { $_SESSION=[]; session_regenerate_id(true); }
+$sessionExpired=isset($_SESSION['seen'])&&time()-$_SESSION['seen']>1800;
+if ($sessionExpired) { $_SESSION=[]; session_regenerate_id(true); }
 $_SESSION['seen']=time(); $_SESSION['csrf'] ??= bin2hex(random_bytes(32));
 set_exception_handler(function($x){ error_log($x); http_response_code(500); exit('Something went wrong. Please try again.'); });
 $c = require __DIR__ . '/../config/db.php';
@@ -12,8 +13,9 @@ $pdo = new PDO("mysql:host={$c['host']};port={$c['port']};dbname={$c['name']};ch
 function e($v){ return htmlspecialchars((string)$v,ENT_QUOTES,'UTF-8'); }
 function go($to){ header("Location: ".BASE.$to); exit; }
 function post($k){ return is_string($_POST[$k]??null)?trim($_POST[$k]):''; }
-function is_post(){ if ($_SERVER['REQUEST_METHOD']!=='POST') return false;
- if (!hash_equals($_SESSION['csrf'],post('csrf'))) { http_response_code(403); exit('Invalid request. Reload the page.'); } return true; }
+function is_post(){ global $sessionExpired; if ($_SERVER['REQUEST_METHOD']!=='POST') return false;
+ if ($sessionExpired) go('login.php?expired=1');
+ if (!isset($_SESSION['csrf'])||!hash_equals($_SESSION['csrf'],post('csrf'))) { http_response_code(403); exit('This form expired or is invalid. Reload the page and try again.'); } return true; }
 function csrf(){ return '<input type="hidden" name="csrf" value="'.e($_SESSION['csrf']).'">'; }
 function require_login(){ if (empty($_SESSION['user'])) go('login.php'); }
 function require_role($r){ require_login(); if ($_SESSION['user']['role']!==$r) go('403.php'); }
