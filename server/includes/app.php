@@ -5,7 +5,6 @@ session_start();
 if (isset($_SESSION['seen']) && time()-$_SESSION['seen']>1800) { $_SESSION=[]; session_regenerate_id(true); }
 $_SESSION['seen']=time(); $_SESSION['csrf'] ??= bin2hex(random_bytes(32));
 set_exception_handler(function($x){ error_log($x); http_response_code(500); exit('Something went wrong. Please try again.'); });
-$c=require __DIR__.'/../config/db.php';
 $c = require __DIR__ . '/../config/db.php';
 $opts = [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_EMULATE_PREPARES => false, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC];
 if (!empty($c['ssl'])) { $opts[PDO::MYSQL_ATTR_SSL_CA] = '/etc/ssl/certs/ca-certificates.crt'; $opts[PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT] = false; }
