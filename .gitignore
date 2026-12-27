@@ -1,0 +1,13 @@
+# Local machine and editor files
+.DS_Store
+.vscode/
+
+# Local database credentials
+/server/config/db.php
+
+# Runtime profile uploads (keep the server-side access rules)
+/frontend/images/profiles/*
+!/frontend/images/profiles/.htaccess
+
+# Runtime logs
+*.log

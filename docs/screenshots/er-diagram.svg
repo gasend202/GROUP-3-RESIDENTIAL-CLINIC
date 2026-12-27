@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#315de8"/>
+    </marker>
+    <style>
+      .box{fill:#f4f7ff;stroke:#315de8;stroke-width:2;rx:14}
+      .title{font:700 20px Arial,sans-serif;fill:#15203b}
+      .field{font:15px Arial,sans-serif;fill:#35435c}
+      .edge{fill:none;stroke:#315de8;stroke-width:2.5;marker-end:url(#arrow)}
+      .note{font:14px Arial,sans-serif;fill:#65728a}
+    </style>
+  </defs>
+  <rect width="1000" height="560" fill="#ffffff"/>
+  <path class="edge" d="M310 180 C350 220 405 260 455 330"/>
+  <path class="edge" d="M680 180 C650 230 620 270 590 330"/>
+  <path class="edge" d="M400 110 C495 70 565 70 620 110"/>
+  <text class="note" x="350" y="220">patient books visits</text>
+  <text class="note" x="622" y="240">doctor attends visits</text>
+  <text class="note" x="448" y="72">optional doctor login link</text>
+
+  <rect class="box" x="50" y="45" width="300" height="155"/>
+  <text class="title" x="72" y="78">USERS</text>
+  <text class="field" x="72" y="108">user_id (PK)</text>
+  <text class="field" x="72" y="132">name, email (unique), password</text>
+  <text class="field" x="72" y="156">role, status, profile_photo</text>
+
+  <rect class="box" x="620" y="45" width="320" height="135"/>
+  <text class="title" x="642" y="78">DOCTORS</text>
+  <text class="field" x="642" y="108">doctor_id (PK)</text>
+  <text class="field" x="642" y="132">name, speciality</text>
+  <text class="field" x="642" y="156">user_id (unique FK, nullable)</text>
+
+  <rect class="box" x="350" y="330" width="360" height="190"/>
+  <text class="title" x="372" y="365">APPOINTMENTS</text>
+  <text class="field" x="372" y="397">appt_id (PK)</text>
+  <text class="field" x="372" y="421">user_id (FK), doctor_id (FK)</text>
+  <text class="field" x="372" y="445">appt_date, appt_time, status</text>
+  <text class="field" x="372" y="469">diagnosis, procedure_notes</text>
+  <text class="field" x="372" y="493">active-slot unique constraint</text>
+
+  <rect class="box" x="55" y="365" width="230" height="125"/>
+  <text class="title" x="75" y="398">TEAM_MEMBERS</text>
+  <text class="field" x="75" y="428">member_id (PK)</text>
+  <text class="field" x="75" y="452">name, index, photo</text>
+
+  <rect class="box" x="755" y="365" width="220" height="125"/>
+  <text class="title" x="775" y="398">LOGIN_ATTEMPTS</text>
+  <text class="field" x="775" y="428">attempt_id (PK)</text>
+  <text class="field" x="775" y="452">email, IP, created_at</text>
+</svg>
