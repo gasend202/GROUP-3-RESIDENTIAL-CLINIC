@@ -6,9 +6,10 @@ if (isset($_SESSION['seen']) && time()-$_SESSION['seen']>1800) { $_SESSION=[]; s
 $_SESSION['seen']=time(); $_SESSION['csrf'] ??= bin2hex(random_bytes(32));
 set_exception_handler(function($x){ error_log($x); http_response_code(500); exit('Something went wrong. Please try again.'); });
 $c=require __DIR__.'/../config/db.php';
-$pdo=new PDO("mysql:host={$c['host']};dbname={$c['name']};charset=utf8mb4",$c['user'],$c['pass'],
- [PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_EMULATE_PREPARES=>false,PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC]);
-function q($sql,$p=[]){ global $pdo; $s=$pdo->prepare($sql); $s->execute($p); return $s; }
+$c = require __DIR__ . '/../config/db.php';
+$opts = [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_EMULATE_PREPARES => false, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC];
+if (!empty($c['ssl'])) { $opts[PDO::MYSQL_ATTR_SSL_CA] = '/etc/ssl/certs/ca-certificates.crt'; $opts[PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT] = false; }
+$pdo = new PDO("mysql:host={$c['host']};port={$c['port']};dbname={$c['name']};charset=utf8mb4", $c['user'], $c['pass'], $opts);function q($sql,$p=[]){ global $pdo; $s=$pdo->prepare($sql); $s->execute($p); return $s; }
 function e($v){ return htmlspecialchars((string)$v,ENT_QUOTES,'UTF-8'); }
 function go($to){ header("Location: ".BASE.$to); exit; }
 function post($k){ return is_string($_POST[$k]??null)?trim($_POST[$k]):''; }
