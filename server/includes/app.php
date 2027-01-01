@@ -1,6 +1,8 @@
 <?php // Shared setup: errors, session, database, security helpers
 ini_set('display_errors','0'); ini_set('log_errors','1');
-session_set_cookie_params(['httponly'=>true,'secure'=>!empty($_SERVER['HTTPS']),'samesite'=>'Lax']);
+$https = (!empty($_SERVER['HTTPS']) && strtolower((string)$_SERVER['HTTPS']) !== 'off')
+    || strtolower((string)($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '')) === 'https';
+session_set_cookie_params(['httponly'=>true,'secure'=>$https,'samesite'=>'Lax']);
 session_start();
 $sessionExpired=isset($_SESSION['seen'])&&time()-$_SESSION['seen']>1800;
 if ($sessionExpired) { $_SESSION=[]; session_regenerate_id(true); }
